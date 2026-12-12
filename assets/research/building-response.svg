@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="560" height="300" fill="#192d2a"/>
+  <g stroke="#9bbab0" stroke-width="2">
+    <path d="M54 224V62h100v162M104 62v162M54 89h100M54 116h100M54 143h100M54 170h100M54 197h100M35 224h138"/>
+    <path d="M390 224V62h100v162M440 62v162M371 224h155M390 89h100M390 116h100M390 143h100M390 170h100M390 197h100" opacity=".45" stroke-dasharray="4 5"/>
+  </g>
+  <g stroke="#d1e3ad" stroke-width="2.5">
+    <path d="M390 224L391 197 394 170 400 143 409 116 419 89 432 62h100l-13 27-10 27-9 27-6 27-3 27-1 27M440 224l1-27 3-27 6-27 9-27 10-27 13-27M419 89h100M409 116h100M400 143h100M394 170h100M391 197h100"/>
+    <path d="M196 143h15l4-6 6 10 5-14 5 26 6-50 7 74 6-96 7 109 7-85 8 56 6-34 7 23 6-20 7 13 5-9 6 3h18"/>
+  </g>
+  <g fill="#ff9e80"><circle cx="154" cy="62" r="5"/><circle cx="154" cy="143" r="5"/><circle cx="154" cy="224" r="5"/></g>
+  <g fill="#f6f5ef" font-family="Georgia,serif" font-size="19" text-anchor="middle">
+    <text x="104" y="264">Building</text><text x="265" y="264">Vibration record</text><text x="448" y="264">Model response</text>
+  </g>
+</svg>
