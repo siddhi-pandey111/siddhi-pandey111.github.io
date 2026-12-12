@@ -45,14 +45,21 @@
       if (openDialog(document.getElementById(`dialog-${link.dataset.topic}`), link)) event.preventDefault();
     });
   });
-  const photoDialog = document.querySelector('.photo-dialog');
-  document.querySelectorAll('[data-photo]').forEach(link => link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !photoDialog) return;
-    const image = photoDialog.querySelector('img');
-    image.src = link.href;
-    image.alt = link.querySelector('img').alt;
-    if (openDialog(photoDialog, link)) event.preventDefault();
-  }));
+  const photos = document.querySelectorAll('[data-photo]');
+  if (photos.length) {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'photo-dialog';
+    viewer.setAttribute('aria-label', 'Enlarged image');
+    viewer.innerHTML = '<button type="button" class="dialog-close" aria-label="Close image" autofocus>Close ×</button><img alt="">';
+    document.body.append(viewer);
+    const image = viewer.querySelector('img');
+    photos.forEach(link => link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      if (openDialog(viewer, link)) event.preventDefault();
+    }));
+  }
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
@@ -60,8 +67,9 @@
       if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
     });
     dialog.addEventListener('close', () => {
-      document.documentElement.classList.remove('dialog-open');
-      dialog.returnFocus?.focus();
+      // A research topic may still be open behind the image.
+      if (!document.querySelector('dialog[open]')) document.documentElement.classList.remove('dialog-open');
+      dialog.returnFocus?.focus({ preventScroll: true });
     });
   });
   document.querySelectorAll('.work-carousel').forEach(carousel => {

@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/cmu-serif.css">
   <link rel="stylesheet" href="style.css?v=8">
-  <script defer src="script.js?v=4"></script>
+  <script defer src="script.js?v=5"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,12 +33,12 @@
 <p>Reducing the cross-sectional area of a steel member saves weight, but it can also increase deflection or cause a slender member to buckle. This project explored that trade-off in a 72-bar space truss. The lightest feasible design found in the study weighed about <strong>860 kg</strong>.</p>
 <h3>Structural model and load cases</h3>
 <p>A Python solver used the direct stiffness method to calculate joint displacements and axial forces in each member. It evaluated three load cases separately: vertical loads on the top floor, lateral wind loads, and both acting together. Each design had to meet stress and displacement limits and satisfy the AISC ASD 1989 buckling checks for members in compression.</p>
-<figure class="truss-result truss-model"><a class="design-figure" href="assets/projects/truss-combined.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/truss-combined.png" width="638" height="658" alt="Three-dimensional plot of the original and deflected truss under combined gravity and wind loads."></a><figcaption>Truss response under combined loading. The plot exaggerates the displacements to make the change in shape visible.</figcaption></figure>
+<figure class="truss-result truss-model"><a class="design-figure" href="assets/projects/truss-combined.png" data-photo aria-haspopup="dialog"><img src="assets/projects/truss-combined.png" width="638" height="658" alt="Three-dimensional plot of the original and deflected truss under combined gravity and wind loads."></a><figcaption>Truss response under combined loading. The plot exaggerates the displacements to make the change in shape visible.</figcaption></figure>
 <h3>How the search worked</h3>
 <p>Each particle in the swarm represented a set of member sizes. The algorithm adjusted those sizes using the best design each particle had found and the best design across the swarm. Symmetric members shared the same cross-sectional area.</p>
 <p>Early iterations explored a wide range of sizes. As the search progressed, smaller updates refined promising designs and increasing penalties discouraged solutions that violated the limits. Every 50 iterations, the algorithm restarted particles that had yet to find a feasible design.</p>
 <h3>Results and limitations</h3>
-<figure class="truss-result"><a class="design-figure" href="assets/projects/convergence.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/convergence.png" width="989" height="590" alt="Best design weight falls from about 8,900 kg to 860 kg over 600 iterations."></a><figcaption>Most of the weight reduction occurred in the first 200 iterations. The curve leveled off around iteration 300.</figcaption></figure>
+<figure class="truss-result"><a class="design-figure" href="assets/projects/convergence.png" data-photo aria-haspopup="dialog"><img src="assets/projects/convergence.png" width="989" height="590" alt="Best design weight falls from about 8,900 kg to 860 kg over 600 iterations."></a><figcaption>Most of the weight reduction occurred in the first 200 iterations. The curve leveled off around iteration 300.</figcaption></figure>
 <p>The curve shows where this run settled. It does not establish a global minimum. The model assumed pinned joints, linear elastic steel and small deflections. Because the search allowed continuously varying areas, a practical next step would be to select available steel sections and repeat the load checks.</p>
 <a class="overview-link" href="https://github.com/Sidwrittenallover/3D_Truss_Optimization" target="_blank" rel="noopener noreferrer">Explore the Python code and notebook ↗</a>
 </article><article class="topic-paper" id="truss-optimization"><p class="mini-intro">PUBLISHED PAPER</p><h3>Optimization of Truss Structures Using Nature-Inspired Algorithms with Frequency and Stress Constraints</h3><p>Computer Modeling in Engineering &amp; Sciences · 2026</p><a class="overview-link" href="https://doi.org/10.32604/cmes.2025.069691" target="_blank" rel="noopener noreferrer">Read paper ↗</a></article></div></main>
