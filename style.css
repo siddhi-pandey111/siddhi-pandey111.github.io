@@ -459,7 +459,7 @@ body{line-height:1.55}
 .profile-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:24px}
 .profile-links a,.overview-link,.academic-section-heading>a{font-size:14px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .profile-links a:hover,.overview-link:hover,.academic-section-heading>a:hover{border-color:var(--coral)}
-.profile-portrait{display:block;width:100%;height:auto;margin-top:6px}
+.profile-portrait{border-radius:50%;display:block;width:100%;height:auto;margin-top:6px}
 
 
 .academic-home h2{font-size:30px;font-weight:500;letter-spacing:-.025em;margin:0 0 22px;line-height:1.25}
@@ -625,6 +625,8 @@ body{line-height:1.55}
 .coursework article{border-top:1px solid var(--line);padding:32px 0}
 .coursework .mini-intro{font-size:11px}
 .truss-result{margin:24px 0 0}
+.truss-model{max-width:420px;margin-inline:auto}
+#steel-truss .mini-intro,.coursework .mini-intro{text-transform:uppercase}
 .truss-result figcaption{font-size:15px;line-height:1.6;margin-top:10px}
 .strength-chart{margin:0;background:var(--paper-2);padding:clamp(16px,3vw,32px)}
 .strength-chart figcaption{font-size:21px;line-height:1.35}
