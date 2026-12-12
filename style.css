@@ -1,4 +1,5 @@
 :root {
+  --nav-height:88px;
   --ink: #182521;
   --ink-2: #31413c;
   --midnight: #141d20;
@@ -16,7 +17,7 @@
   --ease: cubic-bezier(.2,.8,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:30px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height) + 16px)}
 body{margin:0;background:var(--paper);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:5px}
@@ -26,17 +27,16 @@ svg{display:block;width:100%}
 ::selection{background:var(--coral);color:#17231f}
 .container{width:min(1260px,calc(100% - 112px));margin-inline:auto}
 .section-space{padding-block:120px}
-.site-shell{overflow:hidden}
+.site-shell{overflow:clip}
 .skip-link{position:absolute;z-index:100;left:20px;top:-80px;background:var(--lime);color:#17231f;padding:14px 20px;border-radius:7px}
 .skip-link:focus{top:15px}
 /* Navigation */
-.site-header{position:relative;z-index:20}
+.site-header{position:sticky;top:0;z-index:20}
 .header-dark{background:var(--midnight);color:#f2f4eb;border-bottom:1px solid rgba(232,241,221,.12)}
 .header-light{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
 .nav-wrap{min-height:99px;display:flex;align-items:center;justify-content:space-between;gap:40px}
 .identity{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .identity-name{display:flex;flex-direction:column;font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.025em;line-height:1.35}
-.identity-label{font-family:var(--sans);font-size:9px;letter-spacing:.07em;text-transform:uppercase;font-weight:400;opacity:.64;margin-top:4px}
 .site-nav{display:flex;align-items:center;gap:35px;font-size:12px;font-weight:600}
 .site-nav>a:not(.nav-contact){padding-block:14px;position:relative;transition:opacity .2s}
 .site-nav>a:not(.nav-contact):hover{opacity:.65}
@@ -302,7 +302,6 @@ svg{display:block;width:100%}
  .container{width:calc(100% - 40px)}
  .section-space{padding-block:69px}
  .nav-wrap{min-height:74px}
- .identity-label{font-size:8px}
  .menu-button{display:flex;justify-content:center;flex-direction:column;gap:5px;background:none;border:1px solid currentColor;border-radius:50%;height:43px;width:43px;padding:12px;cursor:pointer;flex-shrink:0}
  .menu-button span{width:100%;height:1.5px;background:currentColor;display:block}
  .site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#21302e;border-top:1px solid #59635a;color:white;padding:26px 20px 34px;box-shadow:0 25px 35px #0002;flex-direction:column;gap:14px;align-items:stretch;font-size:14px}
@@ -426,18 +425,15 @@ body{line-height:1.55}
 /* Compact academic layout: retain the original typefaces and color tokens. */
 .container{width:min(1040px,calc(100% - 64px))}
 .section-space{padding-block:64px}
-.nav-wrap{min-height:88px;gap:24px}
-.identity-label{font-size:10px}
+.nav-wrap{min-height:var(--nav-height);gap:24px}
 .site-nav{gap:24px}
 .site-nav a{font-size:15px}
 .site-nav .nav-contact{padding:10px 14px}
 .academic-home{padding-top:60px}
 .profile-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:58px;align-items:start}
-.profile-copy h1{font-size:clamp(42px,5vw,60px);font-weight:500;line-height:1.1;letter-spacing:-.04em;margin:12px 0}
+.profile-copy h1{font-size:clamp(42px,5vw,60px);font-weight:500;line-height:1.1;letter-spacing:-.04em;margin:0 0 18px}
 .profile-copy h1 em{font-weight:400}
 .profile-copy p{font-size:17px;line-height:1.8;margin:0 0 18px}
-.profile-copy .mini-intro{font-size:11px;letter-spacing:.12em;color:var(--muted);margin:0}
-.profile-copy .profile-role{font-size:16px;color:var(--muted);margin-bottom:24px}
 .profile-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:24px}
 .profile-links a,.overview-link,.academic-section-heading>a{font-size:14px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .profile-links a:hover,.overview-link:hover,.academic-section-heading>a:hover{border-color:var(--coral)}
@@ -490,7 +486,7 @@ body{line-height:1.55}
 @media(max-width:1000px){.site-nav{gap:16px}.site-nav a{font-size:13px}.identity-name{font-size:17px}}
 @media(max-width:760px){
  .container{width:calc(100% - 36px)}
- .nav-wrap{min-height:76px}.site-nav a{font-size:17px}
+ :root{--nav-height:76px}.site-nav a{font-size:17px}
  .academic-home{padding-top:34px}
  .profile-intro{grid-template-columns:minmax(0,1fr) 180px;gap:24px}
 
