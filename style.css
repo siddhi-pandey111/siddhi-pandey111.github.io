@@ -585,9 +585,8 @@ body{line-height:1.55}
 /* Design portfolio and course projects */
 .design-work,.coursework{margin-top:64px}
 .design-work h3,.coursework h2{font-size:clamp(28px,4vw,36px);font-weight:500;margin:0 0 28px}
-.design-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.design-grid article:first-child,.coursework article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}
-.design-grid article:first-child{grid-column:1/-1}
+.design-grid{display:grid;gap:32px}
+.coursework article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}
 .design-grid h4,.coursework h3{font-size:25px;line-height:1.3;font-weight:500;margin:20px 0 12px}
 .design-grid p,.coursework p{font-size:17px;line-height:1.75;margin:0 0 12px}
 .design-figure{display:block;cursor:zoom-in;background:white;border:1px solid var(--line)}
@@ -609,8 +608,7 @@ body{line-height:1.55}
 .strength-chart dd:last-child{margin-bottom:0}
 .strength-chart dd:last-child::before{background:var(--muted)}
 @media(max-width:720px){
-  .design-grid,.design-grid article:first-child,.coursework article{grid-template-columns:1fr;gap:18px}
-  .design-grid article:first-child{gap:0}
+  .design-grid,.coursework article{grid-template-columns:1fr;gap:18px}
   .design-work,.coursework{margin-top:42px}
 }
 
@@ -668,8 +666,9 @@ body{line-height:1.55}
 [data-theme="dark"] .photo-dialog{color:var(--ink)}
 
 /* Pair each structural model with its construction detail. */
-.design-study{grid-column:1/-1;border-top:1px solid var(--line)}
+.design-study{min-width:0;border-top:1px solid var(--line)}
 .design-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:20px}
+.design-trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .design-pair figure{margin:0}
 .design-pair figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 @media(max-width:720px){
