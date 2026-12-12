@@ -640,3 +640,20 @@ body{line-height:1.55}
   .design-grid article:first-child{gap:0}
   .design-work,.coursework{margin-top:42px}
 }
+
+/* Steel frame laboratory study */
+#steel-frame .mini-intro{text-transform:uppercase}
+.frame-setup{display:grid;grid-template-columns:1fr 30%;gap:24px;align-items:center}
+.frame-response{margin:24px 0}
+.frame-response figcaption{font-size:15px;line-height:1.6;margin-top:10px}
+.frame-results{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:24px 0 32px}
+.frame-results caption{text-align:left;margin-bottom:12px}
+.frame-results :is(th,td){padding:10px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.frame-results th:first-child{text-align:left}
+.frame-results [scope=rowgroup]{background:var(--paper-2)}
+@media(max-width:650px){
+  .frame-setup{grid-template-columns:1fr;gap:8px}
+  .frame-setup .design-figure{max-width:210px;margin:auto}
+  .frame-results{font-size:14px}
+  .frame-results :is(th,td){padding:8px 3px}
+}
