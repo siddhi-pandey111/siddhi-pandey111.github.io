@@ -666,3 +666,15 @@ body{line-height:1.55}
 [data-theme="dark"] .topic-card:hover{background:#304940}
 [data-theme="dark"] :is(.carousel-controls button,.dialog-close):hover{color:var(--midnight)}
 [data-theme="dark"] .photo-dialog{color:var(--ink)}
+
+/* Pair each structural model with its construction detail. */
+.design-study{grid-column:1/-1;border-top:1px solid var(--line)}
+.design-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:20px}
+.design-pair figure{margin:0}
+.design-pair figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+@media(max-width:720px){
+  .design-pair{gap:16px}
+}
+@media(max-width:540px){
+  .design-pair{grid-template-columns:1fr}
+}
